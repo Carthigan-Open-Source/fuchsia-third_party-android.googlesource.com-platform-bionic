@@ -60,6 +60,9 @@
 /* Many of the POSIX limits come from the kernel. */
 #include <linux/limits.h>
 
+/** Maximum buffer size for getentropy(). */
+#define GETENTROPY_MAX 256
+
 /** Maximum number of positional arguments in a printf()/scanf() format string. */
 #define NL_ARGMAX 9
 /** Maximum number of bytes in a $LANG name. */
@@ -95,6 +98,12 @@
 #define SIZE_T_MAX ULONG_MAX
 /** Maximum value of a ssize_t. */
 #define SSIZE_MAX LONG_MAX
+
+/**
+ * POSIX 2024's name for NSIG.
+ * See the NSIG documentation for an explanation and warnings.
+ */
+#define NSIG_MAX 65
 
 /** Maximum number of bytes in a multibyte character. */
 // TODO(b/383569254): The guard here is placed to resolve a build issue where
